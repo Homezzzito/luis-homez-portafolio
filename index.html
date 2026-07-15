@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luis Fernando Homez — Portafolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0E14;
+    --panel: #121722;
+    --panel-2: #1A2130;
+    --border: #262E3D;
+    --text: #E6EDF3;
+    --muted: #8B96A5;
+    --green: #7EE787;
+    --amber: #E3B341;
+    --blue: #79C0FF;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; overflow-x: hidden; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    margin:0;
+    overflow-x: hidden;
+    max-width: 100vw;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(126,231,135,0.06), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(121,192,255,0.06), transparent 40%);
+  }
+  .mono{ font-family: 'JetBrains Mono', monospace; }
+  ::selection{ background: rgba(126,231,135,0.25); color: var(--text); }
+  img, svg { max-width: 100%; }
+
+  .scanline{
+    position: fixed; inset:0; pointer-events:none; z-index:50;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+    opacity:0.5;
+  }
+  .grain{
+    position: fixed; inset:0; pointer-events:none; z-index:49; opacity:.035; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Custom cursor */
+  .cursor-dot{
+    position: fixed; top:0; left:0; width:8px; height:8px; border-radius:50%;
+    background: var(--green); pointer-events:none; z-index:9999;
+    transform: translate(-50%,-50%); transition: width .2s ease, height .2s ease, background .2s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring{
+    position: fixed; top:0; left:0; width:32px; height:32px; border-radius:50%;
+    border: 1px solid rgba(126,231,135,0.5); pointer-events:none; z-index:9998;
+    transform: translate(-50%,-50%); transition: width .25s ease, height .25s ease, border-color .25s ease, opacity .25s ease;
+  }
+  .cursor-dot.grow{ width:14px; height:14px; }
+  .cursor-ring.grow{ width:52px; height:52px; border-color: rgba(126,231,135,0.9); }
+  @media (hover: none), (pointer: coarse){
+    .cursor-dot, .cursor-ring{ display:none; }
+  }
+
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color .25s ease, background .25s ease, box-shadow .3s ease;
+    will-change: transform;
+  }
+  .card:hover{ border-color: #3A465C; background: var(--panel-2); box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+
+  .pill{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: rgba(255,255,255,0.02);
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .status-dot{
+    width:7px; height:7px; border-radius:50%;
+    display:inline-block;
+    box-shadow: 0 0 0 3px rgba(126,231,135,0.15);
+    animation: pulseDot 2.4s ease-in-out infinite;
+  }
+  @keyframes pulseDot{ 0%,100%{ box-shadow: 0 0 0 3px rgba(126,231,135,0.15); } 50%{ box-shadow: 0 0 0 6px rgba(126,231,135,0.06); } }
+
+  .blink{ animation: blink 1s step-end infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .fade-up{ opacity:0; transform: translateY(10px); animation: fadeUp .5s ease forwards; }
+  @keyframes fadeUp{ to{ opacity:1; transform:none; } }
+
+  .nav-link{ color: var(--muted); transition: color .2s ease; cursor:pointer; position:relative; }
+  .nav-link:hover{ color: var(--text); }
+  .nav-link::after{ content:''; position:absolute; left:0; bottom:-3px; width:0; height:1px; background: var(--green); transition: width .25s ease; }
+  .nav-link:hover::after{ width:100%; }
+
+  .divider{ border-color: var(--border); }
+
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background: var(--bg); }
+  ::-webkit-scrollbar-thumb{ background: var(--panel-2); border-radius:8px; border: 2px solid var(--bg); }
+
+  .checkline{ position:relative; padding-left:22px; }
+  .checkline::before{
+    content:"✓"; position:absolute; left:0; top:1px; color: var(--green);
+    font-family: 'JetBrains Mono', monospace; font-size:13px;
+  }
+
+  .glow-btn{
+    transition: box-shadow .25s ease, background .25s ease;
+    will-change: transform;
+  }
+  .glow-btn:hover{
+    box-shadow: 0 0 0 1px var(--green), 0 0 18px rgba(126,231,135,0.25);
+  }
+
+  .tilt-card{ perspective: 900px; }
+  .tilt-inner{ transition: transform .15s ease-out; transform-style: preserve-3d; will-change: transform; }
+
+  .scramble{ display:inline-block; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+    .cursor-dot, .cursor-ring{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scanline"></div>
+<div class="grain"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav class="sticky top-0 z-40 backdrop-blur-md border-b divider" style="background: rgba(11,14,20,0.85);">
+  <div class="max-w-5xl mx-auto px-5 py-3 flex items-center justify-between">
+    <div class="mono text-sm cursor-pointer" onclick="location.hash='#home'">
+      <span style="color: var(--green)">~</span><span style="color: var(--muted)">/luis</span><span id="breadcrumb-tail" style="color: var(--text)"></span>
+    </div>
+    <div class="flex items-center gap-5 mono text-xs">
+      <span class="nav-link" onclick="location.hash='#home'">inicio</span>
+      <span class="nav-link" onclick="location.hash='#home'">proyectos</span>
+      <a class="nav-link magnetic" href="https://github.com" target="_blank" rel="noopener">github ↗</a>
+    </div>
+  </div>
+</nav>
+
+<main id="app" class="max-w-5xl mx-auto px-5"></main>
+
+<footer class="max-w-5xl mx-auto px-5 py-10 mt-10 border-t divider mono text-xs" style="color: var(--muted)">
+  <div class="flex flex-col sm:flex-row justify-between gap-2">
+    <span>© 2026 Luis Fernando Homez Cardona · Cali, Colombia</span>
+    <span><span style="color: var(--green)">●</span> disponible para proyectos freelance</span>
+  </div>
+</footer>
+
+<script>
+const PROJECTS = {
+  neolanding: {
+    name: "NeoLanding",
+    slug: "neolanding",
+    tagline: "Constructor SaaS de landing pages con copy generado por IA",
+    status: "en producción",
+    statusColor: "var(--green)",
+    year: "2025 — 2026",
+    role: "Desarrollador full-stack · fundador",
+    liveUrl: "https://neolanding-omega.vercel.app",
+    description: "NeoLanding es una plataforma SaaS que permite construir landing pages de alta conversión en minutos. Un asistente de IA genera el copy siguiendo la estructura AIDA (Atención, Interés, Deseo, Acción), y un editor drag-and-drop permite ajustar cada bloque sin tocar código. El proyecto nació sobre Python/Reflex y fue reconstruido por completo sobre un stack moderno de Next.js para ganar velocidad, escalabilidad y mejor experiencia de edición en tiempo real.",
+    stack: ["Next.js 14 (App Router)", "TypeScript", "Tailwind CSS", "Zustand", "Supabase (Postgres + Auth + Storage)", "Groq / Vercel AI SDK", "Resend", "@dnd-kit", "Vercel + GitHub CI"],
+    features: [
+      "Asistente de IA que genera copy publicitario con estructura AIDA a partir de una descripción del negocio",
+      "Editor visual drag-and-drop para reordenar y personalizar secciones de la landing",
+      "Autenticación y almacenamiento de proyectos por usuario con Supabase",
+      "Envío transaccional de emails (confirmaciones, notificaciones) con Resend",
+      "Migración completa de arquitectura: de Python/Reflex a Next.js + TypeScript, sin perder funcionalidad",
+      "Despliegue continuo en Vercel integrado con GitHub"
+    ],
+    metrics: [
+      { label: "Stack reescrito", value: "100%" },
+      { label: "Integración IA", value: "Groq API" },
+      { label: "Arquitectura", value: "Next.js 14" }
+    ]
+  },
+  "jlstore-landing": {
+    name: "JL Store — Landing Page",
+    slug: "jlstore-landing",
+    tagline: "Sitio de marketing para una tienda de accesorios Apple",
+    status: "en producción",
+    statusColor: "var(--green)",
+    year: "2025 — 2026",
+    role: "Desarrollador full-stack · socio",
+    liveUrl: "https://jlstore-landing.vercel.app",
+    description: "Landing page comercial para JL Store, negocio de e-commerce de accesorios Apple operado junto a dos socios. El sitio está diseñado como punto de entrada del embudo de ventas: recibe tráfico desde Instagram y Facebook, presenta el catálogo y dirige al usuario hacia la conversión. Se construyó pensando en velocidad de carga, claridad del catálogo y coherencia con la estrategia de contenido de redes sociales del negocio.",
+    stack: ["HTML / CSS / JS", "Diseño responsive", "Animaciones e interacción (scroll reveal, menú móvil)", "GitHub + Vercel (CI/CD)", "Integración con estrategia de contenido en Instagram/Facebook"],
+    features: [
+      "Estructura de landing orientada a conversión, alineada al funnel de redes sociales",
+      "Desplegado en Vercel con integración continua desde GitHub",
+      "Copy y catálogo alineados a la política de contenido de la marca (sin lenguaje que implique imitación de productos originales)",
+      "Diseño pensado para tráfico móvil, principal fuente de visitas desde campañas de Instagram",
+      "Menú móvil a pantalla completa y animaciones de scroll para una experiencia más viva"
+    ],
+    metrics: [
+      { label: "Canal principal", value: "Instagram/FB" },
+      { label: "Despliegue", value: "Vercel + GitHub" },
+      { label: "Socios del negocio", value: "3" }
+    ]
+  },
+  "jlstore-finance": {
+    name: "JL Store — Sistema de Gestión Interna",
+    slug: "jlstore-finance",
+    tagline: "Inventario, ventas y finanzas para un negocio de e-commerce con 3 socios",
+    status: "en producción",
+    statusColor: "var(--green)",
+    year: "2025 — 2026",
+    role: "Desarrollador full-stack · socio",
+    liveUrl: "https://jlstore-vercel.vercel.app",
+    description: "Sistema interno construido para administrar la operación completa de JL Store: inventario, ventas y finanzas repartidas entre tres socios. Nació de una necesidad real del negocio — tener visibilidad clara y en tiempo real del estado financiero y del stock — y hoy es la herramienta que el equipo usa a diario para tomar decisiones. Incluye control de acceso por fila (RLS) para que cada socio vea la información que le corresponde.",
+    stack: ["React + Vite", "Tailwind CSS v4", "Supabase (Postgres + Auth + Realtime + Storage + RLS)", "9 tablas relacionales", "Recharts", "xlsx-js-style (exportables)", "Vercel + GitHub CI"],
+    features: [
+      "Control de inventario en tiempo real con actualizaciones vía Supabase Realtime",
+      "Módulo de ventas conectado directamente al inventario y a las finanzas",
+      "Reparto y visualización de finanzas entre los 3 socios del negocio",
+      "Row-Level Security: cada usuario solo accede a los datos que le corresponden",
+      "Dashboards con gráficos (Recharts) para lectura rápida del estado del negocio",
+      "Exportación de reportes a Excel con xlsx-js-style",
+      "Despliegue continuo en Vercel integrado con GitHub"
+    ],
+    metrics: [
+      { label: "Tablas en producción", value: "9" },
+      { label: "Socios con acceso", value: "3" },
+      { label: "Actualización de datos", value: "Tiempo real" }
+    ]
+  }
+};
+
+const app = document.getElementById('app');
+const breadcrumbTail = document.getElementById('breadcrumb-tail');
+
+function renderHome(){
+  breadcrumbTail.textContent = '';
+  const cards = Object.values(PROJECTS).map((p, i) => `
+    <div class="tilt-card fade-up cursor-pointer" style="animation-delay:${0.15 + i*0.08}s" onclick="location.hash='#${p.slug}'">
+      <div class="tilt-inner card p-5" data-tilt>
+        <div class="flex items-center justify-between mb-3">
+          <span class="status-dot" style="background:${p.statusColor}"></span>
+          <span class="pill">${p.status}</span>
+        </div>
+        <h3 class="text-lg font-semibold mb-1 scramble" data-text="${p.name}">${p.name}</h3>
+        <p class="text-sm mb-4" style="color: var(--muted)">${p.tagline}</p>
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          ${p.stack.slice(0,3).map(s => `<span class="pill">${s}</span>`).join('')}
+          ${p.stack.length > 3 ? `<span class="pill">+${p.stack.length - 3}</span>` : ''}
+        </div>
+        <div class="flex items-center justify-between mono text-xs" style="color: var(--muted)">
+          <span>${p.year}${p.liveUrl ? ' · <span style="color: var(--green)">●</span> live' : ''}</span>
+          <span style="color: var(--green)">ver proyecto →</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  app.innerHTML = `
+    <section class="pt-14 pb-10">
+      <div class="mono text-sm mb-6" style="color: var(--muted)">
+        <div id="boot-lines"></div>
+      </div>
+    </section>
+
+    <section id="home-content" class="pb-16" style="display:none">
+      <div class="fade-up mb-10">
+        <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-3 scramble" data-text="Luis Fernando Homez Cardona">Luis Fernando Homez Cardona</h1>
+        <p class="max-w-xl text-base leading-relaxed" style="color: var(--muted)">
+          Full-stack developer y builder desde Cali, Colombia. Diseño y despliego productos completos —
+          SaaS, e-commerce y sistemas internos — desde la primera línea de código hasta producción.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="pill">React / Next.js</span>
+          <span class="pill">Supabase</span>
+          <span class="pill">TypeScript</span>
+          <span class="pill">Vercel + CI/CD</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 mb-5">
+        <h2 class="mono text-xs uppercase tracking-wider" style="color: var(--muted)">$ ls ~/proyectos</h2>
+        <div class="h-px flex-1 divider" style="background: var(--border)"></div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        ${cards}
+      </div>
+    </section>
+  `;
+
+  typeBoot();
+  initInteractive();
+}
+
+function typeBoot(){
+  const lines = [
+    { prompt: '$ whoami', out: 'luis · full-stack developer & builder' },
+    { prompt: '$ cat status.txt', out: 'construyendo productos en producción, no solo demos' },
+    { prompt: '$ ls ~/proyectos', out: 'neolanding  jlstore-landing  jlstore-finanzas' }
+  ];
+  const container = document.getElementById('boot-lines');
+  let html = '';
+  let li = 0;
+
+  function typeLine(){
+    if(li >= lines.length){
+      document.getElementById('home-content').style.display = '';
+      return;
+    }
+    const line = lines[li];
+    let ci = 0;
+    const promptEl = document.createElement('div');
+    promptEl.className = 'mb-1';
+    container.appendChild(promptEl);
+
+    function typeChar(){
+      if(ci <= line.prompt.length){
+        promptEl.innerHTML = `<span style="color: var(--green)">${line.prompt.slice(0, ci)}</span><span class="blink">▌</span>`;
+        ci++;
+        setTimeout(typeChar, 18);
+      } else {
+        promptEl.innerHTML = `<span style="color: var(--green)">${line.prompt}</span>`;
+        const outEl = document.createElement('div');
+        outEl.className = 'mb-3 pl-4';
+        outEl.style.color = 'var(--muted)';
+        outEl.textContent = `> ${line.out}`;
+        container.appendChild(outEl);
+        li++;
+        setTimeout(typeLine, 220);
+      }
+    }
+    typeChar();
+  }
+  typeLine();
+}
+
+function renderProject(slug){
+  const p = PROJECTS[slug];
+  if(!p){ location.hash = '#home'; return; }
+  breadcrumbTail.textContent = `/${p.slug}`;
+
+  app.innerHTML = `
+    <section class="pt-10 pb-16">
+      <div class="mono text-xs mb-6 nav-link fade-up" onclick="location.hash='#home'">← ~/luis/proyectos</div>
+
+      <div class="fade-up" style="animation-delay:.05s">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="status-dot" style="background:${p.statusColor}"></span>
+          <span class="pill">${p.status}</span>
+          <span class="pill">${p.year}</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-2 scramble" data-text="${p.name}">${p.name}</h1>
+        <p class="text-base mb-1" style="color: var(--muted)">${p.tagline}</p>
+        <p class="mono text-xs mt-3" style="color: var(--blue)">${p.role}</p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-3 my-8 fade-up" style="animation-delay:.1s">
+        ${p.metrics.map(m => `
+          <div class="card p-4">
+            <div class="mono text-2xl font-semibold" style="color: var(--green)" data-counter="${m.value}">${/^[\d.,%]+$/.test(m.value) ? '0' : m.value}</div>
+            <div class="mono text-xs mt-1" style="color: var(--muted)">${m.label}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="fade-up mb-10" style="animation-delay:.15s">
+        <h2 class="mono text-xs uppercase tracking-wider mb-3" style="color: var(--muted)">README.md</h2>
+        <p class="leading-relaxed" style="color: var(--text)">${p.description}</p>
+      </div>
+
+      <div class="fade-up mb-10" style="animation-delay:.2s">
+        <h2 class="mono text-xs uppercase tracking-wider mb-3" style="color: var(--muted)">$ cat package.json — stack</h2>
+        <div class="flex flex-wrap gap-2">
+          ${p.stack.map(s => `<span class="pill">${s}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="fade-up mb-6" style="animation-delay:.25s">
+        <h2 class="mono text-xs uppercase tracking-wider mb-3" style="color: var(--muted)">$ git log --oneline — features</h2>
+        <div class="card p-5 space-y-3">
+          ${p.features.map(f => `<div class="checkline text-sm leading-relaxed">${f}</div>`).join('')}
+        </div>
+      </div>
+
+      <div class="fade-up flex flex-wrap gap-3 pt-4" style="animation-delay:.3s">
+        ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener" class="glow-btn card px-4 py-2 mono text-xs magnetic" style="border-color: var(--green); color: var(--green)">↗ ver en vivo</a>` : ''}
+        <span class="glow-btn card px-4 py-2 mono text-xs cursor-pointer magnetic" onclick="location.hash='#home'" style="border-color: var(--border); color: var(--muted)">← ver todos los proyectos</span>
+      </div>
+    </section>
+  `;
+
+  initInteractive();
+  animateCounters();
+}
+
+function router(){
+  const hash = location.hash.replace('#', '') || 'home';
+  window.scrollTo(0,0);
+  if(hash === 'home'){ renderHome(); }
+  else { renderProject(hash); }
+}
+
+// ---------- Interactividad: cursor, tilt, magnetic, scramble ----------
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IS_TOUCH = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+if(!REDUCED_MOTION && !IS_TOUCH){
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  window.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+  });
+  function ringLoop(){
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(ringLoop);
+  }
+  ringLoop();
+  document.addEventListener('mouseover', e => {
+    if(e.target.closest('a, button, .cursor-pointer, [data-tilt], .magnetic')){
+      dot.classList.add('grow'); ring.classList.add('grow');
+    }
+  });
+  document.addEventListener('mouseout', e => {
+    if(e.target.closest('a, button, .cursor-pointer, [data-tilt], .magnetic')){
+      dot.classList.remove('grow'); ring.classList.remove('grow');
+    }
+  });
+}
+
+function initInteractive(){
+  if(REDUCED_MOTION) return;
+
+  // Tilt 3D on project cards
+  document.querySelectorAll('[data-tilt]').forEach(el => {
+    if(el.dataset.tiltBound) return;
+    el.dataset.tiltBound = '1';
+    if(IS_TOUCH) return;
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `rotateY(${px * 8}deg) rotateX(${-py * 8}deg) translateZ(0)`;
+    });
+    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+  });
+
+  // Magnetic buttons
+  document.querySelectorAll('.magnetic').forEach(el => {
+    if(el.dataset.magBound) return;
+    el.dataset.magBound = '1';
+    if(IS_TOUCH) return;
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      const mx2 = e.clientX - r.left - r.width/2;
+      const my2 = e.clientY - r.top - r.height/2;
+      el.style.transform = `translate(${mx2*0.25}px, ${my2*0.35}px)`;
+    });
+    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+  });
+
+  // Scramble text on hover
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&';
+  document.querySelectorAll('.scramble').forEach(el => {
+    if(el.dataset.scrBound) return;
+    el.dataset.scrBound = '1';
+    const original = el.dataset.text || el.textContent;
+    let running = false;
+    el.addEventListener('mouseenter', () => {
+      if(running) return;
+      running = true;
+      let frame = 0;
+      const totalFrames = 14;
+      const iv = setInterval(() => {
+        el.textContent = original.split('').map((ch, i) => {
+          if(ch === ' ') return ' ';
+          const revealAt = (i / original.length) * totalFrames;
+          if(frame >= revealAt + 3) return ch;
+          return CHARS[Math.floor(Math.random()*CHARS.length)];
+        }).join('');
+        frame++;
+        if(frame > totalFrames){
+          clearInterval(iv);
+          el.textContent = original;
+          running = false;
+        }
+      }, 28);
+    });
+  });
+}
+
+// Animated counters for numeric metrics
+function animateCounters(){
+  document.querySelectorAll('[data-counter]').forEach(el => {
+    const raw = el.dataset.counter;
+    const match = raw.match(/^([\d.,]+)(%?)$/);
+    if(!match){ el.textContent = raw; return; }
+    const suffix = match[2];
+    const target = parseFloat(match[1].replace(',', '.'));
+    if(REDUCED_MOTION){ el.textContent = raw; return; }
+    const duration = 900;
+    const start = performance.now();
+    function step(now){
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(target * eased);
+      el.textContent = val + suffix;
+      if(t < 1) requestAnimationFrame(step);
+      else el.textContent = raw;
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+window.addEventListener('hashchange', router);
+router();
+</script>
+
+</body>
+</html>
