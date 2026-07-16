@@ -161,7 +161,7 @@
 <footer class="max-w-5xl mx-auto px-5 py-10 mt-10 border-t divider mono text-xs" style="color: var(--muted)">
   <div class="flex flex-col sm:flex-row justify-between gap-2">
     <span>© 2026 Luis Fernando Homez Cardona · Cali, Colombia</span>
-    <span><span style="color: var(--green)">●</span> disponible para proyectos freelance</span>
+    <span><span style="color: var(--green)">●</span> abierto a roles remotos full-time</span>
   </div>
 </footer>
 
@@ -173,15 +173,17 @@ const PROJECTS = {
     tagline: "Constructor SaaS de landing pages con copy generado por IA",
     status: "en producción",
     statusColor: "var(--green)",
-    year: "2025 — 2026",
+    year: "2026 — Presente",
     role: "Desarrollador full-stack · fundador",
     liveUrl: "https://neolanding-omega.vercel.app",
     description: "NeoLanding es una plataforma SaaS que permite construir landing pages de alta conversión en minutos. Un asistente de IA genera el copy siguiendo la estructura AIDA (Atención, Interés, Deseo, Acción), y un editor drag-and-drop permite ajustar cada bloque sin tocar código. El proyecto nació sobre Python/Reflex y fue reconstruido por completo sobre un stack moderno de Next.js para ganar velocidad, escalabilidad y mejor experiencia de edición en tiempo real.",
     stack: ["Next.js 14 (App Router)", "TypeScript", "Tailwind CSS", "Zustand", "Supabase (Postgres + Auth + Storage)", "Groq / Vercel AI SDK", "Resend", "@dnd-kit", "Vercel + GitHub CI"],
     features: [
-      "Asistente de IA que genera copy publicitario con estructura AIDA a partir de una descripción del negocio",
-      "Editor visual drag-and-drop para reordenar y personalizar secciones de la landing",
-      "Autenticación y almacenamiento de proyectos por usuario con Supabase",
+      "Editor visual drag-and-drop con 16 tipos de bloque e inspector de estilos en tiempo real",
+      "Historial de versiones y autoguardado para no perder cambios",
+      "Arquitectura multi-tenant sobre PostgreSQL con Row-Level Security (RLS) y aislamiento de datos por usuario, reforzada con una auditoría de seguridad propia",
+      "Asistente de IA que genera copy publicitario con estructura AIDA a partir de una descripción del negocio (Groq + Vercel AI SDK, con control de costos y rate limiting)",
+      "Sistema de A/B testing de página completa y dashboard de analítica propio construido en SVG",
       "Envío transaccional de emails (confirmaciones, notificaciones) con Resend",
       "Migración completa de arquitectura: de Python/Reflex a Next.js + TypeScript, sin perder funcionalidad",
       "Despliegue continuo en Vercel integrado con GitHub"
@@ -198,7 +200,7 @@ const PROJECTS = {
     tagline: "Sitio de marketing para una tienda de accesorios Apple",
     status: "en producción",
     statusColor: "var(--green)",
-    year: "2025 — 2026",
+    year: "2026",
     role: "Desarrollador full-stack · socio",
     liveUrl: "https://jlstore-landing.vercel.app",
     description: "Landing page comercial para JL Store, negocio de e-commerce de accesorios Apple operado junto a dos socios. El sitio está diseñado como punto de entrada del embudo de ventas: recibe tráfico desde Instagram y Facebook, presenta el catálogo y dirige al usuario hacia la conversión. Se construyó pensando en velocidad de carga, claridad del catálogo y coherencia con la estrategia de contenido de redes sociales del negocio.",
@@ -222,18 +224,19 @@ const PROJECTS = {
     tagline: "Inventario, ventas y finanzas para un negocio de e-commerce con 3 socios",
     status: "en producción",
     statusColor: "var(--green)",
-    year: "2025 — 2026",
+    year: "2026 — Presente",
     role: "Desarrollador full-stack · socio",
-    liveUrl: "https://jlstore-vercel.vercel.app",
-    description: "Sistema interno construido para administrar la operación completa de JL Store: inventario, ventas y finanzas repartidas entre tres socios. Nació de una necesidad real del negocio — tener visibilidad clara y en tiempo real del estado financiero y del stock — y hoy es la herramienta que el equipo usa a diario para tomar decisiones. Incluye control de acceso por fila (RLS) para que cada socio vea la información que le corresponde.",
+    liveUrl: null,
+    private: true,
+    description: "Sistema interno construido para administrar la operación completa de JL Store: inventario, ventas y finanzas repartidas entre tres socios. Nació de una necesidad real del negocio — tener visibilidad clara y en tiempo real del estado financiero y del stock — y hoy es la herramienta que el equipo usa a diario para tomar decisiones. Incluye control de acceso por fila (RLS) para que cada socio vea la información que le corresponde. Es un sistema privado, exclusivo para los 3 socios del negocio — no tiene acceso público.",
     stack: ["React + Vite", "Tailwind CSS v4", "Supabase (Postgres + Auth + Realtime + Storage + RLS)", "9 tablas relacionales", "Recharts", "xlsx-js-style (exportables)", "Vercel + GitHub CI"],
     features: [
+      "Registro de ventas mediante una función RPC atómica en PostgreSQL (venta e ítems en una sola transacción), con validación de stock y bloqueo automático si no hay unidades suficientes",
+      "Row-Level Security en 9 tablas con roles admin/socio y triggers de base de datos para reglas de negocio: reversión de stock al anular y generación automática de transacciones financieras",
+      "Bloqueo de ventas bajo costo para proteger el margen del negocio",
       "Control de inventario en tiempo real con actualizaciones vía Supabase Realtime",
-      "Módulo de ventas conectado directamente al inventario y a las finanzas",
-      "Reparto y visualización de finanzas entre los 3 socios del negocio",
-      "Row-Level Security: cada usuario solo accede a los datos que le corresponden",
-      "Dashboards con gráficos (Recharts) para lectura rápida del estado del negocio",
-      "Exportación de reportes a Excel con xlsx-js-style",
+      "Corrección de una vulnerabilidad de suplantación de identidad entre usuarios autenticados, detectada en una auditoría post-lanzamiento",
+      "Dashboard de analítica con Recharts y exportación de reportes a Excel con xlsx-js-style",
       "Despliegue continuo en Vercel integrado con GitHub"
     ],
     metrics: [
@@ -263,7 +266,7 @@ function renderHome(){
           ${p.stack.length > 3 ? `<span class="pill">+${p.stack.length - 3}</span>` : ''}
         </div>
         <div class="flex items-center justify-between mono text-xs" style="color: var(--muted)">
-          <span>${p.year}${p.liveUrl ? ' · <span style="color: var(--green)">●</span> live' : ''}</span>
+          <span>${p.year}${p.liveUrl ? ' · <span style="color: var(--green)">●</span> live' : ''}${p.private ? ' · <span style="color: var(--amber)">🔒</span> privado' : ''}</span>
           <span style="color: var(--green)">ver proyecto →</span>
         </div>
       </div>
@@ -283,11 +286,13 @@ function renderHome(){
         <p class="max-w-xl text-base leading-relaxed" style="color: var(--muted)">
           Full-stack developer y builder desde Cali, Colombia. Diseño y despliego productos completos —
           SaaS, e-commerce y sistemas internos — desde la primera línea de código hasta producción.
+          También automatizo procesos con IA usando n8n e integración de APIs.
         </p>
         <div class="flex flex-wrap gap-2 mt-4">
           <span class="pill">React / Next.js</span>
           <span class="pill">Supabase</span>
           <span class="pill">TypeScript</span>
+          <span class="pill">n8n / Automatización</span>
           <span class="pill">Vercel + CI/CD</span>
         </div>
       </div>
@@ -397,8 +402,9 @@ function renderProject(slug){
         </div>
       </div>
 
-      <div class="fade-up flex flex-wrap gap-3 pt-4" style="animation-delay:.3s">
+      <div class="fade-up flex flex-wrap gap-3 pt-4 items-center" style="animation-delay:.3s">
         ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener" class="glow-btn card px-4 py-2 mono text-xs magnetic" style="border-color: var(--green); color: var(--green)">↗ ver en vivo</a>` : ''}
+        ${p.private ? `<span class="pill mono" style="color: var(--amber); border-color: var(--amber);">🔒 acceso privado — disponible bajo solicitud de video demo</span>` : ''}
         <span class="glow-btn card px-4 py-2 mono text-xs cursor-pointer magnetic" onclick="location.hash='#home'" style="border-color: var(--border); color: var(--muted)">← ver todos los proyectos</span>
       </div>
     </section>
